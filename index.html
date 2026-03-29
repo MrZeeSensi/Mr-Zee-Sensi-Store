@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr ZEE Optimization Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-main: #ffffff;
+            --accent-gold: #f1c40f;
+            --whatsapp-green: #2ecc71;
+            --border-color: #333333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            transition: 0.3s;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        header {
+            width: 100%;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-design {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #4a148c 0%, #7b1fa2 50%, #aa00ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .nav-bar {
+            width: 100%;
+            max-width: 950px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dt-container {
+            background: #1e1e1e;
+            padding: 5px 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            display: flex;
+            gap: 12px;
+        }
+
+        .dt-item { display: flex; flex-direction: column; }
+        .dt-label { font-size: 8px; color: var(--accent-gold); text-transform: uppercase; }
+        .dt-value { font-size: 13px; color: #fff; font-weight: bold; }
+
+        .menu-icon { font-size: 22px; cursor: pointer; color: #fff; }
+
+        #sidebar {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: #1a1a1a;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+            transition: 0.4s;
+            z-index: 2000;
+            padding: 30px;
+        }
+        #sidebar.active { right: 0; }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1500;
+        }
+
+        .container { 
+            max-width: 950px;
+            margin: auto; 
+            padding: 15px; 
+        }
+
+        /* Home Page Content */
+        #home-view { 
+            background-color: #f5f5f5; 
+            border-radius: 15px; 
+            padding: 25px 35px; 
+            margin-top: 10px; 
+        }
+        
+        #home-view .main-title { 
+            color: #000000; 
+            font-size: 26px; 
+            font-weight: 900; 
+            margin-bottom: 20px;
+            text-align: center; /* මෙතැනින් Center Align කළා */
+            width: 100%;
+        }
+        
+        #home-view .sub-heading { 
+            color: #000000; 
+            font-size: 18px; 
+            font-weight: 800; 
+            border-left: 4px solid #000; 
+            padding-left: 12px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        #home-view .desc-text { 
+            font-size: 16px;
+            color: #000000; 
+            font-weight: 600; 
+            margin-bottom: 25px; 
+            text-align: justify;
+        }
+
+        .device-grid { 
+            display: flex; 
+            gap: 20px; 
+            margin: 25px 0; 
+        }
+        
+        .device-btn {
+            flex: 1;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #333;
+            color: #fff;
+        }
+        
+        .device-btn i { font-size: 35px; margin-bottom: 10px; display: block; color: var(--accent-gold); }
+
+        .pkg-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            border: 1px solid #2a2a2a;
+        }
+        .pkg-name { font-size: 20px; font-weight: bold; margin-bottom: 15px; color: #fff; }
+        .feature-list { list-style: none; font-size: 15px; margin-bottom: 20px; color: #ccc; }
+        .feature-list li { margin-bottom: 8px; }
+        .pkg-price { font-size: 18px; color: var(--accent-gold); margin-bottom: 20px; font-weight: 800; }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .btn-green { background: var(--whatsapp-green); color: white; }
+        .btn-gold { background: var(--accent-gold); color: black; }
+
+        .selling-tag {
+            position: absolute;
+            top: -12px; right: 20px;
+            background: #ff4757;
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .back-nav-btn {
+            background: #252525;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #444;
+        }
+
+        .hidden { display: none !important; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="toggleMenu()"></div>
+
+    <div id="sidebar">
+        <div style="text-align: right; cursor: pointer; font-size: 25px; color: #fff;" onclick="toggleMenu()">×</div>
+        <h3 style="margin: 20px 0; color: var(--accent-gold);">Settings</h3>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <header>
+        <div class="header-design">Mr Zee Sensi</div>
+        <div class="nav-bar">
+            <div class="dt-container">
+                <div class="dt-item"><span class="dt-label">Date</span><span id="cur-date" class="dt-value">--/--/----</span></div>
+                <div class="dt-item"><span class="dt-label">Time</span><span id="cur-time" class="dt-value">--:--:--</span></div>
+            </div>
+            <div class="menu-icon" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div id="home-view">
+            <h1 class="main-title">Mr ZEE Optimization Store</h1>
+            <div class="desc-text">
+                <span class="sub-heading">Hellow Dear Customer, Welcome to the Mr Zee Store!</span>
+                ලංකාවේ අඩුම මිලට ඉතාම High Quality Optimization Freefire ෆයිල් මිලදී ගන්න පුළුවන් එකම Web Store එක තමයි අපේ Mr Zee Sensi Store එක.
+            </div>
+            <div class="desc-text">
+                <span class="sub-heading">මොකක්ද මේ Optimization File එකක් කියන්නෙ?</span>
+                මුලින්ම කියන්න ඕනේ මේක Panel එකක් නෙවෙයි. මේකෙන් ඔයාගේ Headshot rate එක වැඩි කරනවා වගේම Recoil අඩු කරලා Game එක Smoothly Run කරනවා. තවත් නොකී වාසි රැසක් ඉතුරු වෙලා තියෙනවා.
+            </div>
+            <h3 style="text-align: center; font-size: 17px; margin-bottom: 15px; color: #000; font-weight: 800;">ඔබට Optimization අවශ්‍ය Device එක තෝරන්න.</h3>
+            <div class="device-grid">
+                <div class="device-btn" onclick="showSection('ios-view')"><i class="fab fa-apple"></i><p>Apple iOS</p></div>
+                <div class="device-btn" onclick="showSection('android-view')"><i class="fab fa-android"></i><p>Android</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="margin-bottom: 15px; font-weight: 700; font-size: 17px; color: #000;">Join With Zee Community</p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <a href="https://chat.whatsapp.com/EmTfoYGnYCuG2KbLP5Jt7u" class="buy-btn btn-green" style="flex: 1; max-width: 250px;">Whatsapp Group</a>
+                    <a href="https://wa.me/94764203124?text=Hello%20Admin,%20I%20want%20to%20buy%20a%20package." class="buy-btn btn-green" style="flex: 1; max-width: 250px;">Contact Admin</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="android-view" class="hidden">
+            <div class="back-nav-btn" onclick="showSection('home-view')"><i class="fas fa-arrow-left"></i> Back To Selection</div>
+            
+            <div class="pkg-card">
+                <div class="pkg-name">01. Mr Zee Premium Optimization</div>
+                <ul class="feature-list"><li>Full Device Optimize</li><li>Private Sensitive Settings</li></ul>
+                <div class="pkg-price">LKR 500 /-</div>
+                <a href="https://wa.me/94764203124?text=Hello%20Mr%20Zee!%20I%20want%20to%20buy%20this%20Package:%0A%0A📦%20*01.%20Mr%20Zee%20Premium%20Optimization*%0A💰%20*Price:%20LKR%20500%20/-*" class="buy-btn btn-green">Buy Now</a>
+            </div>
+
+            <div class="pkg-card" style="border: 1px solid var(--accent-gold);">
+                <div class="selling-tag">MOST SELLING</div>
+                <div class="pkg-name">02. Elite VIP Optimization Bundle</div>
+                <div class="grid-2">
+                    <ul class="feature-list"><li>Device Optimize</li><li>Private Sensitive</li><li>Aim Stabilize Reg</li><li>Setedit Commands 40+</li><li>Bullet Spread Fix</li><li>Ingame By Pass</li></ul>
+                    <ul class="feature-list"><li>DPI Regs</li><li>Match FB Size</li><li>NO Recoil Reg</li><li>Lag fix</li><li>Mobile Regedit</li><li>Performance Boost</li></ul>
+                </div>
+                <div class="pkg-price">LKR 1500 /-</div>
+                <a href="https://wa.me/94764203124?text=Hello%20Mr%20Zee!%20I%20want%20to%20buy%20this%20Package:%0A%0A📦%20*02.%20Elite%20VIP%20Optimization%20Bundle*%0A💰%20*Price:%20LKR%201500%20/-*" class="buy-btn btn-gold">GET VIP ACCESS</a>
+            </div>
+        </div>
+
+        <div id="ios-view" class="hidden">
+            <div class="back-nav-btn" onclick="showSection('home-view')"><i class="fas fa-arrow-left"></i> Back To Selection</div>
+            
+            <div class="pkg-card">
+                <div class="pkg-name">01. Premium iOS Access</div>
+                <ul class="feature-list"><li>DNS 3</li><li>Scriptable Docs</li><li>Short cut</li><li>Phone Setting and game Settings</li></ul>
+                <div class="pkg-price">LKR 1700 /-</div>
+                <a href="https://wa.me/94764203124?text=I%20want%20Premium%20iOS%20Access" class="buy-btn btn-green">Buy Now</a>
+            </div>
+
+            <div class="pkg-card">
+                <div class="pkg-name">02. VIP iOS Access</div>
+                <ul class="feature-list"><li>DNS 4</li><li>Scriptable Docs</li><li>Shortcut</li><li>Commands</li><li>Settings</li></ul>
+                <div class="pkg-price">LKR 2500 /-</div>
+                <a href="https://wa.me/94764203124?text=I%20want%20VIP%20iOS%20Access" class="buy-btn btn-green">Buy Now</a>
+            </div>
+
+            <div class="pkg-card" style="border: 1px solid var(--accent-gold);">
+                <div class="selling-tag">MOST SELLING</div>
+                <div class="pkg-name">VVIP iOS Access</div>
+                <ul class="feature-list"><li>DNS 5</li><li>Scriptable Docs</li><li>Shortcut</li><li>Commands</li><li>VNC Config</li><li>Aim Lock DNs</li></ul>
+                <div class="pkg-price">LKR 3500 /-</div>
+                <a href="https://wa.me/94764203124?text=I%20want%20VVIP%20iOS%20Access" class="buy-btn btn-gold">Buy NOW (VIP)</a>
+            </div>
+
+            <div class="pkg-card" style="border: 1px solid var(--accent-gold);">
+                <div class="pkg-name">Elite VIP iOS Access</div>
+                <ul class="feature-list"><li>DNS 7</li><li>Scriptable Docs</li><li>Shortcut</li><li>Commands</li><li>VNC Config</li><li>Aim Lock DNS</li><li>Config Verbosity</li></ul>
+                <div class="pkg-price">LKR 4500 /-</div>
+                <a href="https://wa.me/94764203124?text=I%20want%20Elite%20VIP%20iOS%20Access" class="buy-btn btn-gold">Buy NOW (VIP)</a>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function updateDT() {
+            const now = new Date();
+            document.getElementById('cur-date').innerText = now.toLocaleDateString();
+            document.getElementById('cur-time').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateDT, 1000);
+        updateDT();
+
+        function toggleMenu() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('overlay');
+            sb.classList.toggle('active');
+            ov.style.display = sb.classList.contains('active') ? 'block' : 'none';
+        }
+
+        function showSection(id) {
+            document.getElementById('home-view').classList.add('hidden');
+            document.getElementById('android-view').classList.add('hidden');
+            document.getElementById('ios-view').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'si'}, 'google_translate_element');
+        }
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
